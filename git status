@@ -1,0 +1,7 @@
+git status
+git add .
+git commit -m "Добавить Android-приложение"
+git push origin main
+# CADCAM
+git config --global user.name "quliyevveli64-sudo"
+git config --global user.email "ВАШ_EMAIL"
