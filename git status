@@ -1,7 +1,265 @@
-git status
-git add .
-git commit -m "Добавить Android-приложение"
-git push origin main
-# CADCAM
-git config --global user.name "quliyevveli64-sudo"
-git config --global user.email "ВАШ_EMAIL"
+mkdir -p app/src/main/java/com/cadcam/mazak app/src/main .github/workflows
+touch settings.gradle.kts build.gradle.kts app/build.gradle.kts
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "CADCAM"
+include(":app")
+plugins {
+    id("com.android.application") version "8.7.3" apply false
+    id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+}
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+}
+
+android {
+    namespace = "com.cadcam.mazak"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.cadcam.mazak"
+        minSdk = 23
+        targetSdk = 35
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+}
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:allowBackup="false"
+        android:label="CADCAM Mazak"
+        android:theme="@android:style/Theme.Material.Light">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+package com.cadcam.mazak
+
+import android.app.Activity
+import android.os.Bundle
+import android.widget.*
+import android.widget.LinearLayout.LayoutParams
+
+class MainActivity : Activity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(32, 32, 32, 32)
+        }
+
+        val profile = Spinner(this).apply {
+            adapter = ArrayAdapter(
+                this@MainActivity,
+                android.R.layout.simple_spinner_dropdown_item,
+                listOf("Mazak Matrix", "Mazak Smooth G/C/X")
+            )
+        }
+
+        val process = Spinner(this).apply {
+            adapter = ArrayAdapter(
+                this@MainActivity,
+                android.R.layout.simple_spinner_dropdown_item,
+                listOf("Точение", "Фрезерование", "Сверление", "Расточка", "Резьба")
+            )
+        }
+
+        val material = EditText(this).apply { hint = "Материал" }
+        val dimensions = EditText(this).apply { hint = "Размеры заготовки" }
+        val tool = EditText(this).apply { hint = "Инструмент" }
+        val result = TextView(this)
+
+        val button = Button(this).apply {
+            text = "Сформировать черновик"
+            setOnClickListener {
+                result.text = """
+                    ЧЕРНОВИК ТЕХНОЛОГИЧЕСКОГО ЗАДАНИЯ
+                    Профиль: ${profile.selectedItem}
+                    Процесс: ${process.selectedItem}
+                    Материал: ${material.text}
+                    Размеры: ${dimensions.text}
+                    Инструмент: ${tool.text}
+
+                    Это НЕ G-code и НЕ NC-программа.
+                    Перед запуском проверьте на конкретном станке
+                    у квалифицированного технолога и в симуляторе.
+                """.trimIndent()
+            }
+        }
+
+        layout.addView(TextView(this).apply {
+            text = "CADCAM Mazak"
+            textSize = 24f
+        })
+        layout.addView(profile)
+        layout.addView(process)
+        layout.addView(material)
+        layout.addView(dimensions)
+        layout.addView(tool)
+        layout.addView(button)
+        layout.addView(result)
+
+        setContentView(layout)
+    }
+}
+package com.cadcam.mazak
+
+import android.app.Activity
+import android.os.Bundle
+import android.widget.*
+import android.widget.LinearLayout.LayoutParams
+
+class MainActivity : Activity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(32, 32, 32, 32)
+        }
+
+        val profile = Spinner(this).apply {
+            adapter = ArrayAdapter(
+                this@MainActivity,
+                android.R.layout.simple_spinner_dropdown_item,
+                listOf("Mazak Matrix", "Mazak Smooth G/C/X")
+            )
+        }
+
+        val process = Spinner(this).apply {
+            adapter = ArrayAdapter(
+                this@MainActivity,
+                android.R.layout.simple_spinner_dropdown_item,
+                listOf("Точение", "Фрезерование", "Сверление", "Расточка", "Резьба")
+            )
+        }
+
+        val material = EditText(this).apply { hint = "Материал" }
+        val dimensions = EditText(this).apply { hint = "Размеры заготовки" }
+        val tool = EditText(this).apply { hint = "Инструмент" }
+        val result = TextView(this)
+
+        val button = Button(this).apply {
+            text = "Сформировать черновик"
+            setOnClickListener {
+                result.text = """
+                    ЧЕРНОВИК ТЕХНОЛОГИЧЕСКОГО ЗАДАНИЯ
+                    Профиль: ${profile.selectedItem}
+                    Процесс: ${process.selectedItem}
+                    Материал: ${material.text}
+                    Размеры: ${dimensions.text}
+                    Инструмент: ${tool.text}
+
+                    Это НЕ G-code и НЕ NC-программа.
+                    Перед запуском проверьте на конкретном станке
+                    у квалифицированного технолога и в симуляторе.
+                """.trimIndent()
+            }
+        }
+
+        layout.addView(TextView(this).apply {
+            text = "CADCAM Mazak"
+            textSize = 24f
+        })
+        layout.addView(profile)
+        layout.addView(process)
+        layout.addView(material)
+        layout.addView(dimensions)
+        layout.addView(tool)
+        layout.addView(button)
+        layout.addView(result)
+
+        setContentView(layout)
+    }
+}package com.cadcam.mazak
+
+import android.app.Activity
+import android.os.Bundle
+import android.widget.*
+import android.widget.LinearLayout.LayoutParams
+
+class MainActivity : Activity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(32, 32, 32, 32)
+        }
+
+        val profile = Spinner(this).apply {
+            adapter = ArrayAdapter(
+                this@MainActivity,
+                android.R.layout.simple_spinner_dropdown_item,
+                listOf("Mazak Matrix", "Mazak Smooth G/C/X")
+            )
+        }
+
+        val process = Spinner(this).apply {
+            adapter = ArrayAdapter(
+                this@MainActivity,
+                android.R.layout.simple_spinner_dropdown_item,
+                listOf("Точение", "Фрезерование", "Сверление", "Расточка", "Резьба")
+            )
+        }
+
+        val material = EditText(this).apply { hint = "Материал" }
+        val dimensions = EditText(this).apply { hint = "Размеры заготовки" }
+        val tool = EditText(this).apply { hint = "Инструмент" }
+        val result = TextView(this)
+
+        val button = Button(this).apply {
+            text = "Сформировать черновик"
+            setOnClickListener {
+                result.text = """
+                    ЧЕРНОВИК ТЕХНОЛОГИЧЕСКОГО ЗАДАНИЯ
+                    Профиль: ${profile.selectedItem}
+                    Процесс: ${process.selectedItem}
+                    Материал: ${material.text}
+                    Размеры: ${dimensions.text}
+                    Инструмент: ${tool.text}
+
+                    Это НЕ G-code и НЕ NC-программа.
+                    Перед запуском проверьте на конкретном станке
+                    у квалифицированного технолога и в симуляторе.
+                """.trimIndent()
+            }
+        }
+
+        layout.addView(TextView(this).apply {
+            text = "CADCAM Mazak"
+            textSize = 24f
+        })
+        layout.addView(profile)
+        layout.addView(process)
+        layout.addView(material)
+        layout.addView(dimensions)
+        layout.addView(tool)
+        layout.addView(button)
+        layout.addView(result)
+
+        setContentView(layout)
+    }
+
+
+}
